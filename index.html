@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <a class="github-link" href="https://github.com/RStump1928" target="_blank" rel="noopener noreferrer">Github: RStump1928</a>
+  <main>
+    <h1>Password Generator</h1>
+    <p>Generate a secure password or test its strength.</p>
+
+    <section id="home" class="choices" aria-label="Password tools">
+      <button id="generate-btn" type="button">Generate Password</button>
+      <button id="passtest-btn" type="button">Test Your Password</button>
+    </section>
+
+    <section id="generator" class="panel" hidden>
+      <button class="secondary back" data-home type="button">← Back</button>
+      <h2>Generate a password</h2>
+
+      <form id="generatorForm">
+        <label for="length">Length (12–128 characters)</label>
+        <div class="row">
+          <input id="length" type="number" min="12" max="128" value="24" required>
+          <button type="submit">Generate</button>
+        </div>
+      </form>
+
+      <label for="generatedPassword">Your password</label>
+      <div class="row">
+        <input id="generatedPassword" type="text" readonly autocomplete="off">
+        <button id="copyPassword" class="secondary" type="button" disabled>
+          Copy
+        </button>
+      </div>
+      <div id="generatorStatus" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="tester" class="panel" hidden>
+      <button class="secondary back" data-home type="button">← Back</button>
+      <h2>Test password strength</h2>
+
+      <form id="strengthForm">
+        <label for="passwordToTest">Enter a password</label>
+        <div class="row">
+          <input id="passwordToTest" type="password" autocomplete="off">
+          <button id="toggleVisibility" class="secondary" type="button"
+                  aria-pressed="false">Show</button>
+        </div>
+        <button type="submit" style="margin-top: 12px">Test strength</button>
+      </form>
+
+      <div id="strengthResult" class="result" role="status"
+           aria-live="polite" hidden></div>
+      <p class="note">
+        Note: This is a basic estimate based on length and character variety. This does not guarantee security. For sensitive accounts, consider using a password manager and two-factor authentication.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
